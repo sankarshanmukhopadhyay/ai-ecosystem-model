@@ -1,0 +1,8 @@
+# .github/CODEOWNERS
+# Automatically request review from maintainers for core files
+
+*                       @sezoo-digital
+model/                  @sezoo-digital
+schema/                 @sezoo-digital
+docs/                   @sezoo-digital
+scripts/                @sezoo-digital
