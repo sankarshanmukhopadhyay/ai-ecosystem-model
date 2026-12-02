@@ -3,6 +3,7 @@
 
 Usage:
   python analyze_ecosystem.py [model.yaml] [inquiry ...] [--remove N_ID,N_ID] [--json]
+  python analyze_ecosystem.py [model.yaml] projection --jurisdiction eu [--from N_ID] [--to N_ID] [--json]
 
 Inquiries (each answers the question of the matching view):
   chokepoints  Where does power concentrate, and who is locked in?          (V_VALUE_CHAIN)
@@ -73,6 +74,60 @@ def best_evidence(es):
 def ev_note(ev):
     return f"  [evidence: {EVIDENCE_LABEL.get(ev, EVIDENCE_LABEL[None])}]"
 
+
+def jurisdiction_projection(nodes, edges, jurisdiction, source=None, target=None):
+    """Classify model edges, without equating a missing edge with legal absence.
+
+    An unscoped edge inherits the common endpoint regimes (schema contract).
+    'global' spans the selected regime; 'multi_jurisdictional' does not say
+    which regimes it spans. An explicit edge scope can resolve that ambiguity,
+    but does not establish country-level applicability within a broad regime.
+    """
+    if jurisdiction in {"global", "multi_jurisdictional"}:
+        raise ValueError("select a concrete schema jurisdiction, not a broad scope marker")
+
+    def endpoint_scope(node):
+        scopes = node.get("jurisdictions") or []
+        if jurisdiction in scopes or "global" in scopes:
+            return "included"
+        if "multi_jurisdictional" in scopes or not scopes:
+            return "ambiguous"
+        return "excluded"
+
+    rows = []
+    for edge in edges:
+        if source and edge["from"] != source:
+            continue
+        if target and edge["to"] != target:
+            continue
+        explicit = "jurisdictions" in edge
+        scopes = edge.get("jurisdictions") or []
+        if not explicit or jurisdiction in scopes or "global" in scopes:
+            edge_scope = "included"
+        elif not scopes or "multi_jurisdictional" in scopes:
+            edge_scope = "ambiguous"
+        else:
+            edge_scope = "excluded"
+        endpoint_scopes = [endpoint_scope(nodes[edge[key]]) for key in ("from", "to")]
+        if edge_scope == "excluded" or "excluded" in endpoint_scopes:
+            status = "excluded"
+        elif edge_scope == "ambiguous" or (not explicit and "ambiguous" in endpoint_scopes):
+            status = "ambiguous"
+        else:
+            status = "included"
+        rows.append({
+            "edge_id": edge["id"], "from": edge["from"], "to": edge["to"],
+            "relation_kind": edge["relation_kind"],
+            "normative_status": edge.get("normative_status"),
+            "status": status,
+            "basis": "explicit edge scope" if explicit else "common endpoint scope (unscoped edge)",
+            "edge_jurisdictions": scopes if explicit else None,
+            "edge_scope": edge_scope if explicit else None,
+            "endpoint_scopes": endpoint_scopes,
+        })
+    return {"jurisdiction": jurisdiction, "from": source, "to": target,
+            "scope_note": "Model projection only; broad regimes do not establish country-specific law.",
+            "edges": rows}
 
 def header(t):
     print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
@@ -544,6 +599,20 @@ def main():
     if json_output:
         args.remove("--json")
 
+    def take_option(option):
+        if option not in args:
+            return None
+        i = args.index(option)
+        if i + 1 >= len(args) or args[i + 1].startswith("--"):
+            sys.exit(f"{option} requires a value")
+        value = args[i + 1]
+        del args[i:i + 2]
+        return value
+
+    jurisdiction = take_option("--jurisdiction")
+    source = take_option("--from")
+    target = take_option("--to")
+
     remove = set()
     if "--remove" in args:
         i = args.index("--remove")
@@ -553,9 +622,13 @@ def main():
     path = next((a for a in args if a.endswith(".yaml")), "model/ai_ecosystem.yaml")
     wanted = [a for a in args if not a.endswith(".yaml")] or ["all"]
 
+    if "projection" in wanted and wanted != ["projection"]:
+        sys.exit("projection cannot be combined with other inquiries or unknown options")
     try:
         M = yaml.safe_load(open(path, encoding="utf-8"))
     except FileNotFoundError:
+        if wanted == ["projection"]:
+            sys.exit(f"model file not found: {path}")
         M = yaml.safe_load(open("ai_ecosystem.yaml", encoding="utf-8"))
 
     for r in remove:
@@ -564,6 +637,31 @@ def main():
 
     nodes = {n["id"]: n for n in M["nodes"] if n["id"] not in remove}
     edges = [e for e in M["edges"] if e["from"] in nodes and e["to"] in nodes]
+    if wanted == ["projection"]:
+        if remove:
+            sys.exit("--remove is not supported for projection")
+        if not jurisdiction:
+            sys.exit("projection requires --jurisdiction")
+        valid = {"eu", "us", "china", "uk", "apac"}
+        if jurisdiction not in valid:
+            sys.exit(f"unknown jurisdiction '{jurisdiction}'; choose from {sorted(valid)}")
+        for name, value in (("--from", source), ("--to", target)):
+            if value and value not in nodes:
+                sys.exit(f"{name}: unknown node '{value}'")
+        projection = jurisdiction_projection(nodes, edges, jurisdiction, source, target)
+        if json_output:
+            print(json.dumps(projection, indent=2))
+        else:
+            print(f"Model projection for {jurisdiction} (not a legal determination)")
+            for row in projection["edges"]:
+                print(f"{row['status']:9} {row['edge_id']}: {row['from']} -> {row['to']} "
+                      f"[{row['relation_kind']}; {row['normative_status'] or 'no normative status'}] "
+                      f"({row['basis']}; edge scope: {row['edge_scope'] or 'inherited'}; "
+                      f"endpoints: {', '.join(row['endpoint_scopes'])})")
+            print(projection["scope_note"])
+        return
+    if jurisdiction or source or target:
+        sys.exit("--jurisdiction, --from and --to are supported only for projection")
     frames = M.get("frames", [])
     loops = M.get("loops", [])
 
