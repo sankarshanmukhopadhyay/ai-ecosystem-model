@@ -7,7 +7,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const config = {
   title: 'AI Ecosystem Architecture & Governance',
   tagline: 'Conceptual models of the AI ecosystem, governance boundaries, and value flows.',
-  favicon: 'img/Sezoo-favicon.ico',
+  favicon: 'img/Sezoo-Favicon.ico',
 
   // Production URL settings for Sezoo GitHub Pages
   url: 'https://ai-ecosystem.sezoo.digital',
