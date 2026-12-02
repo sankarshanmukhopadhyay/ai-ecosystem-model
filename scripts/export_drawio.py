@@ -148,8 +148,9 @@ def render_diagram_page(page_id, page_name, clusters, nodes, edges):
         scost = html.escape(str(e.get("switching_cost", "")), quote=True)
         polarity = html.escape(str(e.get("polarity", "neutral")), quote=True)
         plane = html.escape(str(e.get("protocol_plane", "NONE")), quote=True)
+        opev = html.escape(str(e.get("operational_evidence", "")), quote=True)
 
-        edge_attrs = f'power_asymmetry="{asym}" switching_cost="{scost}" polarity="{polarity}" protocol_plane="{plane}" relation_kind="{html.escape(rkind, quote=True)}"'
+        edge_attrs = f'power_asymmetry="{asym}" switching_cost="{scost}" polarity="{polarity}" protocol_plane="{plane}" relation_kind="{html.escape(rkind, quote=True)}" operational_evidence="{opev}"'
 
         xml.append(f'        <mxCell id="{eid}" value="{elbl}" style="{style}" edge="1" source="{e["from"]}" target="{e["to"]}" parent="1" {edge_attrs}>')
         xml.append('          <mxGeometry relative="1" as="geometry"/>')

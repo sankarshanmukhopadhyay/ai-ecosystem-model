@@ -76,6 +76,8 @@ for n in M["nodes"]:
 no_market = {"statutory_mandate", "governance_control", "liability_exposure", "physical_constraint",
              "adversarial_attack", "impact", "data_flow", "algedonic_signal"}
 needs_norm = {"statutory_mandate", "governance_control", "contractual_term"}
+# Channel-type relations: the only kinds for which "does it work in practice?" is meaningful.
+opev_kinds = {"statutory_mandate", "governance_control", "protocol_call", "algedonic_signal", "data_flow"}
 deg = Counter()
 for e in M["edges"]:
     w = f"edge {e['id']}"
@@ -89,7 +91,7 @@ for e in M["edges"]:
     check_enum(f"{w}.polarity", e.get("polarity"), "PolarityEnum")
     for slot, enum in (("protocol_plane", "ProtocolPlaneEnum"), ("power_asymmetry", "PowerAsymmetryEnum"),
                        ("switching_cost", "SwitchingCostEnum"), ("normative_status", "NormativeStatusEnum"),
-                       ("delay", "DelayEnum")):
+                       ("delay", "DelayEnum"), ("operational_evidence", "OperationalEvidenceEnum")):
         if slot in e:
             check_enum(f"{w}.{slot}", e[slot], enum)
     # Validate edge-level jurisdictions if present
@@ -108,6 +110,11 @@ for e in M["edges"]:
         err(f"{w}: neutral edge must not have 'affects'")
     if "domains" in e:
         err(f"{w}: 'domains' is derived from relation_kind; remove it")
+    if "operational_evidence" in e:
+        if rk not in opev_kinds:
+            err(f"{w}: operational_evidence not allowed on {rk} (allowed: {sorted(opev_kinds)})")
+        if e["operational_evidence"] == "measured" and not e.get("sources"):
+            err(f"{w}: operational_evidence 'measured' requires sources")
 
 for nid in nodes:
     if deg[nid] == 0:
@@ -231,6 +238,8 @@ if ref_docs:
 print(f"{len(nodes)} nodes, {len(edges)} edges, {len(M.get('loops', []))} loops, "
       f"{len(frames)} frames, {len(M.get('views', []))} views")
 print("Relation kinds:", dict(Counter(e["relation_kind"] for e in M["edges"])))
+print("Operational evidence:", dict(Counter(e.get("operational_evidence", "not_assessed")
+                                           for e in M["edges"] if e["relation_kind"] in opev_kinds)))
 print(f"\nERRORS ({len(errors)})")
 for x in errors:
     print("  -", x)

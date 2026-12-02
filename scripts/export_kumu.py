@@ -4,7 +4,8 @@ Kumu Dynamic Blueprint JSON Exporter for AI Ecosystem Model (v3.1).
 Outputs: static/exports/ai_ecosystem_kumu.json
 Formats:
   - Elements: Node Kind, VSM Roles (Enterprise & Societal), Ashby Variety, Evolution Stage, Jurisdictions, EU AI Act & NIST tags
-  - Connections: Semantic Relation Kind, Protocol Plane, Polarity, Affects, Normative Status, Delays, Power Asymmetry, Switching Costs
+  - Connections: Semantic Relation Kind, Protocol Plane, Polarity, Affects, Normative Status, Delays, Power Asymmetry, Switching Costs,
+    Operational Evidence (measured / asserted / contradicted / Not assessed)
 """
 
 import sys
@@ -36,6 +37,9 @@ RELATION_DOMAINS = {
     "data_flow": ["technical"],
     "algedonic_signal": ["governance", "technical"],
 }
+
+# Channel-type relations for which operational_evidence is meaningful (mirrors the schema rule).
+OPEV_KINDS = {"statutory_mandate", "governance_control", "protocol_call", "algedonic_signal", "data_flow"}
 
 def to_title_header(snake_str):
     acronyms = {
@@ -138,6 +142,13 @@ def main():
             connection["Power Asymmetry"] = e["power_asymmetry"]
         if "switching_cost" in e:
             connection["Switching Cost"] = e["switching_cost"]
+
+        # Efficacy of the channel (does it work?), distinct from its existence or legal force.
+        # Only channel-type relations carry the field; absent there means "Not assessed".
+        if e.get("operational_evidence"):
+            connection["Operational Evidence"] = e["operational_evidence"]
+        elif rkind in OPEV_KINDS:
+            connection["Operational Evidence"] = "Not assessed"
 
         blueprint["connections"].append(connection)
 

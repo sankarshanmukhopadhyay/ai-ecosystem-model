@@ -6,7 +6,7 @@ description: >-
   not normative: broken recourse paths, unvalidated authority channels, and asymmetric
   chokepoints are modeled to surface real-world vulnerabilities and failures, not to
   represent an idealized cybernetic architecture.
-version: "3.2.0"
+version: "3.3.0"
 
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -141,6 +141,7 @@ classes:
       - delay
       - power_asymmetry
       - switching_cost
+      - operational_evidence
       - jurisdictions
       - confidence
       - sources
@@ -257,6 +258,32 @@ classes:
           slot_conditions:
             affects:
               value_presence: ABSENT
+      - description: "operational_evidence applies only to channel-type relations."
+        preconditions:
+          slot_conditions:
+            relation_kind:
+              equals_string_in:
+                - commercial_flow
+                - resource_supply
+                - competitive_pressure
+                - physical_constraint
+                - adversarial_attack
+                - impact
+                - liability_exposure
+                - contractual_term
+        postconditions:
+          slot_conditions:
+            operational_evidence:
+              value_presence: ABSENT
+      - description: "A 'measured' claim must cite the measurement."
+        preconditions:
+          slot_conditions:
+            operational_evidence:
+              equals_string: measured
+        postconditions:
+          slot_conditions:
+            sources:
+              required: true
 
   Loop:
     description: >-
@@ -395,6 +422,12 @@ slots:
   normative_status:
     range: NormativeStatusEnum
     description: "Normative force of a mandate, control or contract."
+  operational_evidence:
+    range: OperationalEvidenceEnum
+    description: >-
+      Whether the channel is known to work in practice. Distinct from the edge existing (the
+      mechanism is represented) and from normative_status (the mechanism has legal or contractual
+      force). Absent means not assessed. A 'measured' value requires sources.
   delay:
     range: DelayEnum
     description: "Typical lag between the source acting and the effect on the target. Record it on loop edges."
@@ -674,6 +707,18 @@ enums:
         description: "Technical or management standard, code of practice, certification scheme."
       practice:
         description: "Internal policy or de facto industry practice."
+
+  OperationalEvidenceEnum:
+    description: >-
+      What is known about whether a channel works in practice, as distinct from whether it exists
+      (the edge) or carries legal force (normative_status). An absent value means not assessed.
+    permissible_values:
+      measured:
+        description: "Documented testing shows the channel does what it is meant to (e.g. seeded-error catch rates, revocation tests). Requires sources."
+      asserted:
+        description: "Mandated, designed or claimed to work; no efficacy measurement known."
+      contradicted:
+        description: "Evidence the channel fails in practice (e.g. credentials still honoured after revocation)."
 
   DelayEnum:
     permissible_values:

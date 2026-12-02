@@ -705,7 +705,8 @@
       "Affects": "market access",
       "Normative Status": "binding",
       "Delay": "Immediate",
-      "description": "Kind: statutory_mandate | Polarity: negative | Affects: market access"
+      "description": "Kind: statutory_mandate | Polarity: negative | Affects: market access",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_SILICON_TO_TRAIN",
@@ -876,7 +877,8 @@
       "Affects": "model capability under release gating",
       "Normative Status": "practice",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: model capability under release gating"
+      "description": "Kind: governance_control | Polarity: positive | Affects: model capability under release gating",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_LAB_TO_OPEN_RELEASE",
@@ -893,7 +895,8 @@
       "Affects": "open commons capability",
       "Normative Status": "None",
       "Delay": "months",
-      "description": "Kind: data_flow | Polarity: positive | Affects: open commons capability"
+      "description": "Kind: data_flow | Polarity: positive | Affects: open commons capability",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_OPEN_DEFLATION_LAB",
@@ -1100,7 +1103,8 @@
       "Delay": "Immediate",
       "description": "Kind: protocol_call | Polarity: positive | Affects: ISV cost position",
       "Power Asymmetry": "source_dominant",
-      "Switching Cost": "low"
+      "Switching Cost": "low",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AFFECTED_TO_ISV_DEMAND",
@@ -1136,7 +1140,8 @@
       "Affects": "consumer access to AI services",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: consumer access to AI services"
+      "description": "Kind: data_flow | Polarity: positive | Affects: consumer access to AI services",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AFFECTED_CHURN_ENT",
@@ -1172,7 +1177,8 @@
       "Affects": "regulator situational awareness",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: regulator situational awareness"
+      "description": "Kind: data_flow | Polarity: positive | Affects: regulator situational awareness",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_STANDARDS_TO_AUDITOR",
@@ -1189,7 +1195,8 @@
       "Affects": "audit assurance baseline",
       "Normative Status": "voluntary_standard",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: audit assurance baseline"
+      "description": "Kind: governance_control | Polarity: positive | Affects: audit assurance baseline",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_STANDARDS_TO_GUARDRAIL",
@@ -1206,7 +1213,8 @@
       "Affects": "control specification",
       "Normative Status": "voluntary_standard",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: control specification"
+      "description": "Kind: governance_control | Polarity: positive | Affects: control specification",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_LAB_TO_SAFETY_EVAL",
@@ -1223,7 +1231,8 @@
       "Affects": "evaluator access to frontier capability",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: evaluator access to frontier capability"
+      "description": "Kind: data_flow | Polarity: positive | Affects: evaluator access to frontier capability",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_REG_TO_ENT",
@@ -1240,7 +1249,8 @@
       "Affects": "freedom to deploy non-compliant AI",
       "Normative Status": "binding",
       "Delay": "years",
-      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to deploy non-compliant AI"
+      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to deploy non-compliant AI",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_REG_TO_LAB_GPAI",
@@ -1257,7 +1267,8 @@
       "Affects": "freedom to release without risk and transparency duties",
       "Normative Status": "binding",
       "Delay": "Immediate",
-      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to release without risk and transparency duties"
+      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to release without risk and transparency duties",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_REG_TO_ISV_HIGH_RISK",
@@ -1274,7 +1285,8 @@
       "Affects": "freedom to market non-conformant systems",
       "Normative Status": "binding",
       "Delay": "Immediate",
-      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to market non-conformant systems"
+      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to market non-conformant systems",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AUDITOR_TO_ENT",
@@ -1291,7 +1303,8 @@
       "Affects": "enterprise assurance evidence",
       "Normative Status": "voluntary_standard",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: enterprise assurance evidence"
+      "description": "Kind: governance_control | Polarity: positive | Affects: enterprise assurance evidence",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_LAB_DISCLAIMS_ENT",
@@ -1346,7 +1359,8 @@
       "Affects": "regulator awareness of harm",
       "Normative Status": "None",
       "Delay": "months",
-      "description": "Kind: data_flow | Polarity: positive | Affects: regulator awareness of harm"
+      "description": "Kind: data_flow | Polarity: positive | Affects: regulator awareness of harm",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_INSURER_TO_ENT_GATE",
@@ -1363,7 +1377,8 @@
       "Affects": "freedom to run uninsured autonomous agents",
       "Normative Status": "contractual",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: negative | Affects: freedom to run uninsured autonomous agents"
+      "description": "Kind: governance_control | Polarity: negative | Affects: freedom to run uninsured autonomous agents",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_ENT_TO_GOV",
@@ -1380,7 +1395,8 @@
       "Affects": "governance mandate",
       "Normative Status": "practice",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: governance mandate"
+      "description": "Kind: governance_control | Polarity: positive | Affects: governance mandate",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_ENT_TO_GUARDRAIL",
@@ -1397,7 +1413,8 @@
       "Affects": "delegated authority and boundaries",
       "Normative Status": "practice",
       "Delay": "months",
-      "description": "Kind: governance_control | Polarity: positive | Affects: delegated authority and boundaries"
+      "description": "Kind: governance_control | Polarity: positive | Affects: delegated authority and boundaries",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_GOV_TO_GUARDRAIL",
@@ -1414,7 +1431,8 @@
       "Affects": "policy currency",
       "Normative Status": "practice",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: policy currency"
+      "description": "Kind: governance_control | Polarity: positive | Affects: policy currency",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_USER_TO_AGENT_HITL",
@@ -1431,7 +1449,8 @@
       "Affects": "agent autonomy",
       "Normative Status": "binding",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: negative | Affects: agent autonomy"
+      "description": "Kind: governance_control | Polarity: negative | Affects: agent autonomy",
+      "Operational Evidence": "asserted"
     },
     {
       "id": "E_GUARDRAIL_TO_AGENT",
@@ -1448,7 +1467,8 @@
       "Affects": "agent autonomy",
       "Normative Status": "practice",
       "Delay": "immediate",
-      "description": "Kind: governance_control | Polarity: negative | Affects: agent autonomy"
+      "description": "Kind: governance_control | Polarity: negative | Affects: agent autonomy",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_GUARDRAIL",
@@ -1465,7 +1485,8 @@
       "Affects": "guardrail awareness of intended actions",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: guardrail awareness of intended actions"
+      "description": "Kind: data_flow | Polarity: positive | Affects: guardrail awareness of intended actions",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_GUARDRAIL_TO_AUDIT",
@@ -1482,7 +1503,8 @@
       "Affects": "audit evidence completeness",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: audit evidence completeness"
+      "description": "Kind: data_flow | Polarity: positive | Affects: audit evidence completeness",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AUDIT_TO_AUDITOR",
@@ -1499,7 +1521,8 @@
       "Affects": "auditor evidence base",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: auditor evidence base"
+      "description": "Kind: data_flow | Polarity: positive | Affects: auditor evidence base",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_GUARDRAIL_TO_GATEWAY",
@@ -1516,7 +1539,8 @@
       "Affects": "tool-call scope",
       "Normative Status": "practice",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: negative | Affects: tool-call scope"
+      "description": "Kind: governance_control | Polarity: negative | Affects: tool-call scope",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_TARGET_HARM_AFFECTED",
@@ -1551,7 +1575,8 @@
       "Affects": "regulator statutory powers",
       "Normative Status": "binding",
       "Delay": "years",
-      "description": "Kind: statutory_mandate | Polarity: positive | Affects: regulator statutory powers"
+      "description": "Kind: statutory_mandate | Polarity: positive | Affects: regulator statutory powers",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_SAFETY_TO_LEG",
@@ -1568,7 +1593,8 @@
       "Affects": "policy-maker understanding of frontier risk",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: policy-maker understanding of frontier risk"
+      "description": "Kind: data_flow | Polarity: positive | Affects: policy-maker understanding of frontier risk",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_STANDARDS_TO_ISV",
@@ -1585,7 +1611,8 @@
       "Affects": "provider conformity pathway",
       "Normative Status": "voluntary_standard",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: provider conformity pathway"
+      "description": "Kind: governance_control | Polarity: positive | Affects: provider conformity pathway",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AFFECTED_TO_COURTS_CLAIM",
@@ -1620,7 +1647,8 @@
       "Affects": "enterprise freedom from liability",
       "Normative Status": "binding",
       "Delay": "years",
-      "description": "Kind: statutory_mandate | Polarity: negative | Affects: enterprise freedom from liability"
+      "description": "Kind: statutory_mandate | Polarity: negative | Affects: enterprise freedom from liability",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AFFECTED_TO_CIVIL",
@@ -1637,7 +1665,8 @@
       "Affects": "public visibility of harm",
       "Normative Status": "None",
       "Delay": "months",
-      "description": "Kind: data_flow | Polarity: positive | Affects: public visibility of harm"
+      "description": "Kind: data_flow | Polarity: positive | Affects: public visibility of harm",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_CIVIL_TO_LEG_ALARM",
@@ -1655,7 +1684,8 @@
       "Affects": "policy-maker awareness of systemic harm",
       "Normative Status": "None",
       "Delay": "months",
-      "description": "Kind: algedonic_signal | Polarity: positive | Affects: policy-maker awareness of systemic harm"
+      "description": "Kind: algedonic_signal | Polarity: positive | Affects: policy-maker awareness of systemic harm",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_GOV_TO_ENT_ADVICE",
@@ -1672,7 +1702,8 @@
       "Affects": "enterprise strategic awareness of AI risk",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: enterprise strategic awareness of AI risk"
+      "description": "Kind: data_flow | Polarity: positive | Affects: enterprise strategic awareness of AI risk",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_LAB_TO_REG_INCIDENT",
@@ -1689,7 +1720,8 @@
       "Affects": "regulator awareness of critical model failure",
       "Normative Status": "None",
       "Delay": "immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: regulator awareness of critical model failure"
+      "description": "Kind: data_flow | Polarity: positive | Affects: regulator awareness of critical model failure",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_REG_TO_AUDITOR",
@@ -1706,7 +1738,8 @@
       "Affects": "freedom to certify without supervision",
       "Normative Status": "binding",
       "Delay": "Immediate",
-      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to certify without supervision"
+      "description": "Kind: statutory_mandate | Polarity: negative | Affects: freedom to certify without supervision",
+      "Operational Evidence": "asserted"
     },
     {
       "id": "E_OBSERVE_TO_AUDITOR",
@@ -1723,7 +1756,8 @@
       "Affects": "auditor behavioural evidence base",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: auditor behavioural evidence base"
+      "description": "Kind: data_flow | Polarity: positive | Affects: auditor behavioural evidence base",
+      "Operational Evidence": "asserted"
     },
     {
       "id": "E_AUDITOR_TO_INSURER",
@@ -1740,7 +1774,8 @@
       "Affects": "insurer assurance basis",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: insurer assurance basis"
+      "description": "Kind: data_flow | Polarity: positive | Affects: insurer assurance basis",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_ENT_TO_IDP",
@@ -1757,7 +1792,8 @@
       "Affects": "agent delegated authority",
       "Normative Status": "practice",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: agent delegated authority"
+      "description": "Kind: governance_control | Polarity: positive | Affects: agent delegated authority",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_IDP_TO_GATEWAY",
@@ -1774,7 +1810,8 @@
       "Affects": "tool-call authority verification",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: protocol_call | Polarity: positive | Affects: tool-call authority verification"
+      "description": "Kind: protocol_call | Polarity: positive | Affects: tool-call authority verification",
+      "Operational Evidence": "asserted"
     },
     {
       "id": "E_OBSERVE_PROBE_TARGET",
@@ -1791,7 +1828,8 @@
       "Affects": "behavioural assurance evidence",
       "Normative Status": "practice",
       "Delay": "Immediate",
-      "description": "Kind: governance_control | Polarity: positive | Affects: behavioural assurance evidence"
+      "description": "Kind: governance_control | Polarity: positive | Affects: behavioural assurance evidence",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_ALGEDONIC_TARGET_ENT",
@@ -1809,7 +1847,8 @@
       "Affects": "enterprise awareness of critical failure",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: algedonic_signal | Polarity: positive | Affects: enterprise awareness of critical failure"
+      "description": "Kind: algedonic_signal | Polarity: positive | Affects: enterprise awareness of critical failure",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_THREAT_TO_AGENT",
@@ -1860,7 +1899,8 @@
       "Affects": "task context",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: task context"
+      "description": "Kind: data_flow | Polarity: positive | Affects: task context",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_IDP_TO_AGENT_A2E",
@@ -1877,7 +1917,8 @@
       "Affects": "agent delegated authority",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: protocol_call | Polarity: positive | Affects: agent delegated authority"
+      "description": "Kind: protocol_call | Polarity: positive | Affects: agent delegated authority",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_ISV_TO_AGENT_INIT",
@@ -1894,7 +1935,8 @@
       "Affects": "agent task activation",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: agent task activation"
+      "description": "Kind: data_flow | Polarity: positive | Affects: agent task activation",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_MODEL_MIP",
@@ -1913,7 +1955,8 @@
       "Delay": "Immediate",
       "description": "Kind: protocol_call | Polarity: positive | Affects: agent reasoning capability",
       "Power Asymmetry": "target_dominant",
-      "Switching Cost": "high"
+      "Switching Cost": "high",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_KNOWLEDGE_RAG",
@@ -1930,7 +1973,8 @@
       "Affects": "agent working-context grounding",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: agent working-context grounding"
+      "description": "Kind: data_flow | Polarity: positive | Affects: agent working-context grounding",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_AGENT_A2A",
@@ -1947,7 +1991,8 @@
       "Affects": "multi-agent task capacity",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: protocol_call | Polarity: positive | Affects: multi-agent task capacity"
+      "description": "Kind: protocol_call | Polarity: positive | Affects: multi-agent task capacity",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_OBSERVE",
@@ -1964,7 +2009,8 @@
       "Affects": "evaluation evidence",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: evaluation evidence"
+      "description": "Kind: data_flow | Polarity: positive | Affects: evaluation evidence",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_OBSERVE_TO_ENT_FINOPS",
@@ -1981,7 +2027,8 @@
       "Affects": "enterprise cost visibility",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: enterprise cost visibility"
+      "description": "Kind: data_flow | Polarity: positive | Affects: enterprise cost visibility",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_OBSERVE_TO_GOV",
@@ -1998,7 +2045,8 @@
       "Affects": "governance situational awareness",
       "Normative Status": "None",
       "Delay": "Immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: governance situational awareness"
+      "description": "Kind: data_flow | Polarity: positive | Affects: governance situational awareness",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_GATEWAY_A2T",
@@ -2015,7 +2063,8 @@
       "Affects": "agent tool reach",
       "Normative Status": "None",
       "Delay": "immediate",
-      "description": "Kind: protocol_call | Polarity: positive | Affects: agent tool reach"
+      "description": "Kind: protocol_call | Polarity: positive | Affects: agent tool reach",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_GATEWAY_TO_TARGET",
@@ -2032,7 +2081,8 @@
       "Affects": "target system state (actuation)",
       "Normative Status": "None",
       "Delay": "immediate",
-      "description": "Kind: data_flow | Polarity: positive | Affects: target system state (actuation)"
+      "description": "Kind: data_flow | Polarity: positive | Affects: target system state (actuation)",
+      "Operational Evidence": "Not assessed"
     },
     {
       "id": "E_AGENT_TO_OPEN_MODEL_MIP",
@@ -2051,7 +2101,8 @@
       "Delay": "Immediate",
       "description": "Kind: protocol_call | Polarity: positive | Affects: agent reasoning capability",
       "Power Asymmetry": "source_dominant",
-      "Switching Cost": "low"
+      "Switching Cost": "low",
+      "Operational Evidence": "Not assessed"
     }
   ]
 }

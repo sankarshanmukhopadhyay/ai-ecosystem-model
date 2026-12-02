@@ -23,6 +23,15 @@ THREE-OUTCOME TYPOLOGY FOR FINDINGS:
   - Type 2: MODEL GAP [Type 2]           Reality has a working practice omitted from the YAML; model needs update.
   - Type 3: REAL-WORLD GAP [Type 3]      Empirical vulnerability, broken recourse, or severed kill-chain in the
                                          wild. DO NOT patch the model with synthetic edges; document the gap!
+
+OPERATIONAL EVIDENCE (edge attribute `operational_evidence`, channel-type edges only):
+  A channel that EXISTS in the model is not necessarily a channel that WORKS. Channel results therefore
+  carry an evidence state, kept separate from the Type 1/2/3 typology:
+  - measured      Documented testing shows the channel works          -> "OPERATIONAL [Type 1]"
+  - asserted      Mandated or designed; no efficacy measurement known -> "PRESENT, UNMEASURED"
+  - (absent)      Not yet assessed                                    -> "PRESENT, NOT ASSESSED"
+  - contradicted  Evidence the channel fails in practice              -> "FAILING [Type 3]"
+  A channel with no edge at all remains "VIABILITY GAP [Type 3]".
 """
 import sys
 import json
@@ -33,6 +42,37 @@ HIGH_SWITCH = {"high", "prohibitive"}
 MARKET = {"commercial_flow", "resource_supply", "competitive_pressure", "contractual_term", "protocol_call"}
 ROLES = ["s1_operations", "s2_coordination", "s3_control", "s3_star_audit", "s4_intelligence", "s5_policy"]
 EVIDENCE_KINDS = {"data_flow", "governance_control", "statutory_mandate", "algedonic_signal"}
+
+# Staged rollout switch. True: viability channel status reflects operational_evidence.
+# False: keep the legacy wording ("OPERATIONAL [Type 1]" whenever an edge exists) while the
+# `evidence` field is still emitted, so existing inquiry text can be reviewed before the flip.
+EVIDENCE_AWARE_STATUS = True
+
+# Best evidence among a channel's edges wins; a channel is "contradicted" only if every edge is.
+EVIDENCE_RANK = {"measured": 3, "asserted": 2, None: 1, "contradicted": 0}
+CHANNEL_STATUS = {
+    "measured": "OPERATIONAL [Type 1]",
+    "asserted": "PRESENT, UNMEASURED",
+    None: "PRESENT, NOT ASSESSED",
+    "contradicted": "FAILING [Type 3]",
+}
+EVIDENCE_LABEL = {
+    "measured": "measured",
+    "asserted": "unmeasured (asserted)",
+    None: "not assessed",
+    "contradicted": "CONTRADICTED [Type 3]",
+}
+
+
+def best_evidence(es):
+    """Strongest operational_evidence across a set of edges (None if none are annotated or es is empty)."""
+    return max((e.get("operational_evidence") for e in es),
+               key=lambda v: EVIDENCE_RANK.get(v, 1), default=None)
+
+
+def ev_note(ev):
+    return f"  [evidence: {EVIDENCE_LABEL.get(ev, EVIDENCE_LABEL[None])}]"
+
 
 def header(t):
     print(f"\n{'=' * 78}\n{t}\n{'=' * 78}")
@@ -248,10 +288,18 @@ def run_viability(nodes, edges, frames):
                     and (kinds is None or e["relation_kind"] in kinds)]
             for h in hits:
                 all_hl_edges.add(h["id"])
+            if not hits:
+                status = "VIABILITY GAP [Type 3]"
+            elif EVIDENCE_AWARE_STATUS:
+                status = CHANNEL_STATUS.get(best_evidence(hits), CHANNEL_STATUS[None])
+            else:
+                status = "OPERATIONAL [Type 1]"
             channels_res.append({
                 "channel": label,
-                "status": "OPERATIONAL [Type 1]" if hits else "VIABILITY GAP [Type 3]",
-                "edges": [{"edge_id": e["id"], "from": e["from"], "to": e["to"]} for e in hits]
+                "status": status,
+                "evidence": best_evidence(hits) if hits else None,
+                "edges": [{"edge_id": e["id"], "from": e["from"], "to": e["to"],
+                           "operational_evidence": e.get("operational_evidence")} for e in hits]
             })
 
         frames_analysis.append({
@@ -281,8 +329,7 @@ def print_viability(nodes, data):
             print(f"  {r:16} {members}")
         print("  Cybernetic Channels:")
         for ch in f["channels"]:
-            is_ok = "OPERATIONAL" in ch["status"]
-            mark = "ok [Type 1]          " if is_ok else "VIABILITY GAP [Type 3]"
+            mark = f"{ch['status']:<24}"
             via = "; ".join(f"{name(e['from'])} -> {name(e['to'])}" for e in ch["edges"][:2])
             via_str = f" via {via}" if via else " (No communication edge exists)"
             print(f"  channel {mark} {ch['channel']:32}{via_str}")
@@ -420,13 +467,20 @@ def run_assurance(nodes, edges, frames):
 
     return {
         "auditor_present": True,
-        "supervision_edges": [{"edge_id": e["id"], "from": e["from"], "normative_status": e.get("normative_status")} for e in sup],
-        "reliance_edges": [{"edge_id": e["id"], "to": e["to"], "is_third_party": e in third} for e in rel],
+        "supervision_edges": [{"edge_id": e["id"], "from": e["from"], "normative_status": e.get("normative_status"),
+                               "operational_evidence": e.get("operational_evidence")} for e in sup],
+        "reliance_edges": [{"edge_id": e["id"], "to": e["to"], "is_third_party": e in third,
+                            "operational_evidence": e.get("operational_evidence")} for e in rel],
         "trigger_routes": trigger_routes,
         "authority_chain": {
             "principal_to_idp": bool(idp_in),
             "idp_to_agent": bool(idp_ag),
-            "idp_to_gateway": bool(idp_gw)
+            "idp_to_gateway": bool(idp_gw),
+            "evidence": {
+                "principal_to_idp": best_evidence(idp_in) if idp_in else None,
+                "idp_to_agent": best_evidence(idp_ag) if idp_ag else None,
+                "idp_to_gateway": best_evidence(idp_gw) if idp_gw else None,
+            }
         },
         "highlight_nodes": sorted(hl_nodes & set(nodes)),
         "highlight_edges": sorted(hl_edges)
@@ -441,14 +495,15 @@ def print_assurance(nodes, data):
 
     print("\nSupervisory Oversight over Conformity Body (Recognition, Supervision, Suspension):")
     for s in data["supervision_edges"]:
-        print(f"  ✅ {name(s['from'])} [{s['normative_status']}] -> Holds statutory reassessment mandate over auditor")
+        print(f"  ✅ {name(s['from'])} [{s['normative_status']}] -> Holds statutory reassessment mandate over auditor"
+              f"{ev_note(s.get('operational_evidence'))}")
     if not data["supervision_edges"]:
         print("  🛑 GOVERNANCE GAP [Type 3]: No external authority holds a mandate to suspend or reassess the auditor")
 
     print("\nDownstream Reliance on Conformity Determination:")
     for r in data["reliance_edges"]:
         tag = "Third-Party Underwriting Gate [Type 1]" if r["is_third_party"] else "Assessed Enterprise Internal Use"
-        print(f"  ✅ {name(r['to'])} ({tag})")
+        print(f"  ✅ {name(r['to'])} ({tag}){ev_note(r.get('operational_evidence'))}")
     if not any(r["is_third_party"] for r in data["reliance_edges"]):
         print("  🛑 ECONOMIC DISCONNECT [Type 3]: No third-party relies on determination (certification is decorative)")
 
@@ -462,14 +517,15 @@ def print_assurance(nodes, data):
         print(f"  {tr['label']:42} {route_str:<8} {tr['verdict']}")
 
     ac = data["authority_chain"]
+    ev = ac.get("evidence", {})
     print("\nDelegated Authority Kill-Chain (Principal -> IdP -> Tool Gateway):")
     p_to_idp = "OPERATIONAL [Type 1]" if ac['principal_to_idp'] else "GOVERNANCE GAP [Type 3] (Principal lacks IAM governance line)"
     idp_to_ag = "OPERATIONAL [Type 1]" if ac['idp_to_agent'] else "AUTHENTICATION GAP [Type 3] (Agent operates without managed IAM tokens)"
     idp_to_gw = "OPERATIONAL [Type 1]" if ac['idp_to_gateway'] else "REAL-WORLD GAP [Type 3] (Gateway does not introspect tokens; agent retains reach after revocation)"
 
-    print(f"  1. Principal grants/revokes via IdP       : {p_to_idp}")
-    print(f"  2. IdP issues short-lived A2E credentials : {idp_to_ag}")
-    print(f"  3. Gateway validates tokens at call time  : {idp_to_gw}")
+    print(f"  1. Principal grants/revokes via IdP       : {p_to_idp}{ev_note(ev.get('principal_to_idp')) if ac['principal_to_idp'] else ''}")
+    print(f"  2. IdP issues short-lived A2E credentials : {idp_to_ag}{ev_note(ev.get('idp_to_agent')) if ac['idp_to_agent'] else ''}")
+    print(f"  3. Gateway validates tokens at call time  : {idp_to_gw}{ev_note(ev.get('idp_to_gateway')) if ac['idp_to_gateway'] else ''}")
 
 
 # ------------------------------------------------------------------ main execution

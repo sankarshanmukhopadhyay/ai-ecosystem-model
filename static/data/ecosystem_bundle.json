@@ -1,12 +1,12 @@
 {
   "metadata": {
     "title": "AI Ecosystem Governance, Economic & Architecture Model",
-    "version": "3.3",
-    "schema_version": "3.2.0",
+    "version": "3.4",
+    "schema_version": "3.3.0",
     "as_of": "2026-11-17",
     "license": "CC-BY-SA-4.0",
     "description": "Property graph of the AI ecosystem: value chain, control structure (viewpoint-relative VSM frames), liability, adversaries and named feedback loops, with Wardley evolution stage on value-chain components.",
-    "provenance_note": "Cardinalities are order-of-magnitude estimates and are unsourced; weaker ones are flagged confidence: low. Sources are attached only to claims checked on 2026-11-15 (EU AI Act fine tiers, GPAI fining powers, safety-institute names). Other EU AI Act article references (e.g. Art. 12, 14, 43, 85) are unverified; check against the current consolidated text."
+    "provenance_note": "Cardinalities are order-of-magnitude estimates and are unsourced; weaker ones are flagged confidence: low. Sources are attached only to claims checked on 2026-11-15 (EU AI Act fine tiers, GPAI fining powers, safety-institute names). Other EU AI Act article references (e.g. Art. 12, 14, 43, 85) are unverified; check against the current consolidated text. operational_evidence is absent on most channel edges (not assessed); where present it is 'asserted' (mandated or designed, efficacy unmeasured) unless sources are attached."
   },
   "clusters": [
     {
@@ -1585,6 +1585,7 @@
       "polarity": "negative",
       "affects": "agent autonomy",
       "normative_status": "binding",
+      "operational_evidence": "asserted",
       "domains": [
         "governance"
       ],
@@ -1841,6 +1842,7 @@
       "polarity": "negative",
       "affects": "freedom to certify without supervision",
       "normative_status": "binding",
+      "operational_evidence": "asserted",
       "domains": [
         "governance"
       ],
@@ -1856,6 +1858,7 @@
       "relation_kind": "data_flow",
       "polarity": "positive",
       "affects": "auditor behavioural evidence base",
+      "operational_evidence": "asserted",
       "domains": [
         "technical"
       ],
@@ -1903,6 +1906,7 @@
       "protocol_plane": "a2e",
       "polarity": "positive",
       "affects": "tool-call authority verification",
+      "operational_evidence": "asserted",
       "domains": [
         "technical"
       ],
@@ -2723,77 +2727,91 @@
           "channels": [
             {
               "channel": "S5 -> S3 (policy/mandate)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_ENT_TO_GUARDRAIL",
                   "from": "N_ENTERPRISE",
-                  "to": "N_GUARDRAIL"
+                  "to": "N_GUARDRAIL",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S4 -> S5 (intelligence)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_GOV_TO_ENT_ADVICE",
                   "from": "N_AI_GOVERNANCE",
-                  "to": "N_ENTERPRISE"
+                  "to": "N_ENTERPRISE",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S3 -> S1 (control)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, UNMEASURED",
+              "evidence": "asserted",
               "edges": [
                 {
                   "edge_id": "E_USER_TO_AGENT_HITL",
                   "from": "N_HUMAN_USER",
-                  "to": "N_AGENT"
+                  "to": "N_AGENT",
+                  "operational_evidence": "asserted"
                 },
                 {
                   "edge_id": "E_GUARDRAIL_TO_AGENT",
                   "from": "N_GUARDRAIL",
-                  "to": "N_AGENT"
+                  "to": "N_AGENT",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S3* -> S1 (audit/probe)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_OBSERVE_PROBE_TARGET",
                   "from": "N_OBSERVE",
-                  "to": "N_TARGET_SYS"
+                  "to": "N_TARGET_SYS",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S2 -> S1 (coordination)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_IDP_TO_AGENT_A2E",
                   "from": "N_IDP",
-                  "to": "N_AGENT"
+                  "to": "N_AGENT",
+                  "operational_evidence": null
                 },
                 {
                   "edge_id": "E_GATEWAY_TO_TARGET",
                   "from": "N_TOOL_GATEWAY",
-                  "to": "N_TARGET_SYS"
+                  "to": "N_TARGET_SYS",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "algedonic -> S5 (alarm bypass)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_ALGEDONIC_TARGET_ENT",
                   "from": "N_TARGET_SYS",
-                  "to": "N_ENTERPRISE"
+                  "to": "N_ENTERPRISE",
+                  "operational_evidence": null
                 }
               ]
             }
@@ -2832,87 +2850,103 @@
           "channels": [
             {
               "channel": "S5 -> S3 (policy/mandate)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_LEG_TO_REG_MANDATE",
                   "from": "N_LEGISLATURE",
-                  "to": "N_REGULATOR"
+                  "to": "N_REGULATOR",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S4 -> S5 (intelligence)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_SAFETY_TO_LEG",
                   "from": "N_SAFETY_INSTITUTE",
-                  "to": "N_LEGISLATURE"
+                  "to": "N_LEGISLATURE",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S3 -> S1 (control)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_REG_TO_ENT",
                   "from": "N_REGULATOR",
-                  "to": "N_ENTERPRISE"
+                  "to": "N_ENTERPRISE",
+                  "operational_evidence": null
                 },
                 {
                   "edge_id": "E_REG_TO_LAB_GPAI",
                   "from": "N_REGULATOR",
-                  "to": "N_FRONTIER_LAB"
+                  "to": "N_FRONTIER_LAB",
+                  "operational_evidence": null
                 },
                 {
                   "edge_id": "E_REG_TO_ISV_HIGH_RISK",
                   "from": "N_REGULATOR",
-                  "to": "N_ISV_PRODUCT"
+                  "to": "N_ISV_PRODUCT",
+                  "operational_evidence": null
                 },
                 {
                   "edge_id": "E_INSURER_TO_ENT_GATE",
                   "from": "N_INSURER",
-                  "to": "N_ENTERPRISE"
+                  "to": "N_ENTERPRISE",
+                  "operational_evidence": null
                 },
                 {
                   "edge_id": "E_COURTS_TO_ENT_REDRESS",
                   "from": "N_COURTS",
-                  "to": "N_ENTERPRISE"
+                  "to": "N_ENTERPRISE",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S3* -> S1 (audit/probe)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_AUDITOR_TO_ENT",
                   "from": "N_AUDITOR",
-                  "to": "N_ENTERPRISE"
+                  "to": "N_ENTERPRISE",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "S2 -> S1 (coordination)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_STANDARDS_TO_ISV",
                   "from": "N_STANDARDS_BODY",
-                  "to": "N_ISV_PRODUCT"
+                  "to": "N_ISV_PRODUCT",
+                  "operational_evidence": null
                 }
               ]
             },
             {
               "channel": "algedonic -> S5 (alarm bypass)",
-              "status": "OPERATIONAL [Type 1]",
+              "status": "PRESENT, NOT ASSESSED",
+              "evidence": null,
               "edges": [
                 {
                   "edge_id": "E_CIVIL_TO_LEG_ALARM",
                   "from": "N_CIVIL_SOCIETY",
-                  "to": "N_LEGISLATURE"
+                  "to": "N_LEGISLATURE",
+                  "operational_evidence": null
                 }
               ]
             }
@@ -3176,19 +3210,22 @@
         {
           "edge_id": "E_REG_TO_AUDITOR",
           "from": "N_REGULATOR",
-          "normative_status": "binding"
+          "normative_status": "binding",
+          "operational_evidence": "asserted"
         }
       ],
       "reliance_edges": [
         {
           "edge_id": "E_AUDITOR_TO_ENT",
           "to": "N_ENTERPRISE",
-          "is_third_party": false
+          "is_third_party": false,
+          "operational_evidence": null
         },
         {
           "edge_id": "E_AUDITOR_TO_INSURER",
           "to": "N_INSURER",
-          "is_third_party": true
+          "is_third_party": true,
+          "operational_evidence": null
         }
       ],
       "trigger_routes": [
@@ -3240,7 +3277,12 @@
       "authority_chain": {
         "principal_to_idp": true,
         "idp_to_agent": true,
-        "idp_to_gateway": true
+        "idp_to_gateway": true,
+        "evidence": {
+          "principal_to_idp": null,
+          "idp_to_agent": null,
+          "idp_to_gateway": "asserted"
+        }
       },
       "highlight_nodes": [
         "N_AFFECTED_PARTY",
